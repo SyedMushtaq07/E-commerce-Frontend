@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRIP — Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo" onclick="showPage('home')">DRIP</div>
+    <div class="nav-links">
+      <button onclick="showPage('shop')">Shop</button>
+      <button onclick="showPage('shop', 'men')">Men</button>
+      <button onclick="showPage('shop', 'women')">Women</button>
+      <button onclick="showPage('shop', 'accessories')">Accessories</button>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="showPage('wishlist')" title="Wishlist">
+        ♡ <span id="wCount" class="count-badge hidden">0</span>
+      </button>
+      <button class="icon-btn cart-btn" onclick="showPage('cart')" title="Cart">
+        🛍 <span id="cCount" class="count-badge hidden">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div id="home" class="page active">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">New Drop · SS25</p>
+        <h1>Wear<br><em>Different</em></h1>
+        <p class="hero-sub">Premium streetwear for those who move against the grain.</p>
+        <button class="btn-dark" onclick="showPage('shop')">Shop Now</button>
+      </div>
+      <div class="hero-img-grid">
+        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500&q=80" alt="hero" class="hero-img hero-img-1" />
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&q=80" alt="hero2" class="hero-img hero-img-2" />
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee"><div class="marquee-inner">FREE SHIPPING OVER $100 &nbsp;·&nbsp; NEW DROPS EVERY FRIDAY &nbsp;·&nbsp; SUSTAINABLE MATERIALS &nbsp;·&nbsp; FREE RETURNS &nbsp;·&nbsp; FREE SHIPPING OVER $100 &nbsp;·&nbsp; NEW DROPS EVERY FRIDAY &nbsp;·&nbsp; SUSTAINABLE MATERIALS &nbsp;·&nbsp; FREE RETURNS &nbsp;·&nbsp;</div></div>
+
+    <!-- CATEGORIES -->
+    <section class="section">
+      <h2 class="section-title">Categories</h2>
+      <div class="cat-row">
+        <div class="cat-card" onclick="showPage('shop','men')">
+          <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=400&q=80" alt="Men" />
+          <span>Men</span>
+        </div>
+        <div class="cat-card" onclick="showPage('shop','women')">
+          <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80" alt="Women" />
+          <span>Women</span>
+        </div>
+        <div class="cat-card" onclick="showPage('shop','accessories')">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80" alt="Accessories" />
+          <span>Accessories</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Featured</h2>
+        <button class="btn-link" onclick="showPage('shop')">View all →</button>
+      </div>
+      <div class="product-grid" id="featuredGrid"></div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="banner">
+      <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200&q=80" alt="banner" class="banner-img" />
+      <div class="banner-overlay">
+        <h2>The Drop You've Been Waiting For</h2>
+        <button class="btn-light" onclick="showPage('shop','new')">Shop New Arrivals</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- SHOP -->
+  <div id="shop" class="page">
+    <div class="shop-wrap">
+      <aside class="filters" id="filters">
+        <h3>Filter</h3>
+        <div class="filter-group">
+          <label class="filter-label">Category</label>
+          <div class="filter-opts" id="catOpts">
+            <button class="filter-btn active" data-cat="all">All</button>
+            <button class="filter-btn" data-cat="men">Men</button>
+            <button class="filter-btn" data-cat="women">Women</button>
+            <button class="filter-btn" data-cat="accessories">Accessories</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Max Price: <span id="priceLabel">$300</span></label>
+          <input type="range" id="priceSlider" min="10" max="300" value="300" />
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Sort</label>
+          <select id="sortBy">
+            <option value="">Default</option>
+            <option value="asc">Price ↑</option>
+            <option value="desc">Price ↓</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+        <button class="btn-outline" id="clearBtn">Clear Filters</button>
+      </aside>
+      <div class="shop-main">
+        <div class="shop-bar">
+          <span id="resultCount"></span>
+          <input type="text" id="searchBox" placeholder="Search…" />
+        </div>
+        <div class="product-grid" id="shopGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL -->
+  <div id="product" class="page">
+    <button class="back-btn" id="backBtn">← Back</button>
+    <div id="productContent"></div>
+  </div>
+
+  <!-- CART -->
+  <div id="cart" class="page">
+    <h2 class="page-title">Your Cart</h2>
+    <div class="cart-wrap">
+      <div id="cartItems"></div>
+      <div class="cart-summary" id="cartSummary"></div>
+    </div>
+  </div>
+
+  <!-- WISHLIST -->
+  <div id="wishlist" class="page">
+    <h2 class="page-title">Wishlist</h2>
+    <div class="product-grid" id="wishGrid"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
